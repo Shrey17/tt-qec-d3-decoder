@@ -44,8 +44,7 @@ The full local chip flow passed: 0 DRC and antenna violations, LVS match, timing
 Tiny Tapeout's precheck. Nothing has run on a physical chip yet; the timing figures are the tools' estimates. The
 design is ready to submit to the TTIHP27a shuttle.
 
-I built this by directing AI coding agents (Anthropic's Claude) on one desktop computer in December 2026; I did not write the
-Verilog by hand. Every positive result was re-checked from scratch by a separate agent that had not seen the first one's
+I built this by directing AI coding agents; I did not write the Verilog by hand. Every positive result was re-checked from scratch by a separate agent that had not seen the first one's
 reasoning.
 
 ## Licence and credits
