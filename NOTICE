@@ -1,0 +1,19 @@
+Serial distance-3 surface-code decoder for Tiny Tapeout (TTIHP27a)
+Copyright 2026 Shrey Patel
+
+Code and hardware descriptions are licensed under the Apache License, Version 2.0 (see LICENSE).
+Documentation (README.md, docs/info.md) is licensed under the Creative Commons Attribution 4.0 International
+licence (see LICENSE-docs).
+
+Third-party work
+
+- This repository is built on the Tiny Tapeout IHP Verilog template, https://github.com/TinyTapeout/ttihp-verilog-template
+  (Apache-2.0, Tiny Tapeout). Unchanged from the template: .devcontainer/, .github/workflows/, .vscode/,
+  LICENSE, test/README.md, test/requirements.txt, test/tb.gtkw. Adapted from the template: info.yaml, docs/info.md,
+  src/config.json, src/project.v, test/Makefile, test/tb.v, test/test.py, .gitignore (two lines added).
+- test/vectors_heldout.txt is derived from Google Quantum AI's Willow recordings, Zenodo record 13273331,
+  doi:10.5281/zenodo.13273331, licensed under Creative Commons Attribution 4.0. Paper: Google Quantum AI and
+  Collaborators, "Quantum error correction below the surface code threshold", Nature 638, 920-926 (2025),
+  doi:10.1038/s41586-024-08449-y.
+
+No affiliation with Google or Tiny Tapeout is implied.
