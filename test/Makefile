@@ -18,6 +18,9 @@ else
 
 # Gate level simulation:
 SIM_BUILD				= sim_build/gl
+# The full 210-shot replay takes about 37 minutes at gate level on a fast desktop and about 1.5 hours on a GitHub runner,
+# so the gate-level run keeps every fifth shot (42 shots, all 14 run lengths). Override with SHOT_STRIDE=1 for all.
+export SHOT_STRIDE ?= 5
 COMPILE_ARGS    += -DGL_TEST
 COMPILE_ARGS    += -DFUNCTIONAL
 COMPILE_ARGS    += -DSIM

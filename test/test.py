@@ -9,7 +9,8 @@ Host protocol, as the demo board's microcontroller would run it:
   3. wait for done (uo_out[1]) and read obs (uo_out[0]).
 Every clock the test also checks that uio_oe and uio_out are 0 and uo_out[7:4] is 0.
 
-Environment variables: VECTORS (path, default vectors_heldout.txt), MAX_SHOTS (default all in the file).
+Environment variables: VECTORS (path, default vectors_heldout.txt), SHOT_STRIDE (keep every n-th shot, default 1),
+MAX_SHOTS (default all). The gate-level run (GATES=yes) uses SHOT_STRIDE=5: 42 shots covering all 14 run lengths.
 Works for RTL and gate-level simulation (only top-level pins are used)."""
 import os, random
 import cocotb
@@ -30,6 +31,7 @@ def load_vectors():
             rounds = bytes.fromhex(hx)
             assert len(rounds) == int(nl)
             shots.append((int(run), rounds, int(pred), int(obs)))
+    shots = shots[::max(1, int(os.environ.get("SHOT_STRIDE", "1")))]
     n = int(os.environ.get("MAX_SHOTS", "0"))
     return shots[:n] if n else shots
 
@@ -85,7 +87,7 @@ class Host:
 
 
 async def setup(dut):
-    cocotb.start_soon(Clock(dut.clk, 20, unit="ns").start())   # 50 MHz, the clock_hz in info.yaml
+    cocotb.start_soon(Clock(dut.clk, 30, unit="ns").start())   # 33.3 MHz, the clock_hz in info.yaml
     dut.ena.value = 1
     dut.ui_in.value = 0
     dut.uio_in.value = 0

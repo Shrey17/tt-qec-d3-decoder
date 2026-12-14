@@ -28,8 +28,8 @@ measured chip can be checked against it.
 
 The design is serial: 21 trellis steps per round, one per clock, plus handshaking, which comes to 22 to 23 clocks per
 round through the pins. At the design clock of 33.3 MHz (30 ns) that is about 690 ns per round, inside Willow's 1.1 us
-cycle. Timing analysis after layout gives a maximum clock of 39 MHz in the worst case (1.08 V, 125 C) and 62 MHz at
-typical conditions (1.20 V, 25 C). The answer is ready at most 75 clocks (2.25 us at 33.3 MHz) after the
+cycle. Timing analysis of the submitted layout gives a maximum clock of 44 MHz in the worst case (1.08 V, 125 C) and 70 MHz
+at typical conditions (1.20 V, 25 C). The answer is ready at most 75 clocks (2.25 us at 33.3 MHz) after the
 final round.
 
 Inputs are registered once; `VALID` and `START` act on their rising edge, so a slow host may hold them high for any
